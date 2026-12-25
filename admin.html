@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>alwatani — codes admin</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .adm{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:16px}
+  th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+  code{font-size:13px;font-weight:700}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .row input{flex:1;min-width:200px;height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font:inherit}
+  .row input.small{max-width:110px;flex:0 0 auto}
+</style>
+</head>
+<body>
+<div class="adm">
+  <h1 style="font-size:22px;margin:0 0 6px">alwatani — أكواد الفتح</h1>
+  <p class="sub" style="margin:0 0 18px">صفحة خاصة بالمالك. تحتاج رمز الإدارة (admin token) لعرض الأكواد أو توليدها.</p>
+  <div class="card" style="padding:16px">
+    <div class="row"><input id="tok" type="password" placeholder="admin token" dir="ltr">
+      <button class="btn btn-primary btn-sm" id="load">عرض الأكواد</button></div>
+    <div class="row"><input id="cnt" class="small" type="number" value="10" min="1" max="100">
+      <input id="note" placeholder="ملاحظة (اختياري)">
+      <button class="btn btn-ghost btn-sm" id="gen">توليد أكواد</button></div>
+    <p id="msg" class="hint"></p>
+  </div>
+  <div id="out"></div>
+</div>
+<script>
+(function () {
+  var URL = 'https://fmfcgvsqaydarsvuxtql.supabase.co';
+  var KEY = 'sb_publishable_1-S7bkO46TAiymsrrsMzDw_o2nvfVgI';
+  var tok = document.getElementById('tok');
+  var msg = document.getElementById('msg');
+  var out = document.getElementById('out');
+  try { tok.value = localStorage.getItem('qbn.adm') || ''; } catch (e) {}
+
+  function rpc(fn, body) {
+    return fetch(URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); });
+  }
+
+  function render(res) {
+    if (!res || !res.ok) {
+      out.innerHTML = '<p class="err">' + (res && res.reason === 'forbidden' ? 'رمز الإدارة غير صحيح.' : 'صار خطأ.') + '</p>';
+      return;
+    }
+    var codes = res.codes || [];
+    if (typeof codes[0] === 'string') {
+      out.innerHTML = '<p class="note">تم توليد ' + codes.length + ' كود: <code>' + codes.join('</code> <code>') + '</code></p>';
+      return;
+    }
+    var used = codes.filter(function (c) { return c.used; }).length;
+    var rows = codes.map(function (c) {
+      return '<tr><td><code>' + c.code + '</code></td><td>' + (c.used ? 'مستخدم' : 'غير مستخدم') +
+        '</td><td dir="ltr">' + (c.bound_device_id || '—') + '</td><td dir="ltr">' +
+        (c.used_at ? c.used_at.slice(0, 16).replace('T', ' ') : '—') + '</td><td>' + (c.note || '') + '</td></tr>';
+    }).join('');
+    out.innerHTML = '<p class="note">المجموع ' + codes.length + ' · مستخدم ' + used + ' · متاح ' + (codes.length - used) + '</p>' +
+      '<div class="card" style="padding:6px 10px;overflow:auto"><table><thead><tr><th>الكود</th><th>الحالة</th><th>الجهاز</th><th>وقت الاستخدام</th><th>ملاحظة</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  document.getElementById('load').addEventListener('click', function () {
+    var t = tok.value.trim();
+    try { localStorage.setItem('qbn.adm', t); } catch (e) {}
+    msg.textContent = 'جاري التحميل…';
+    rpc('admin_list_codes', { p_token: t }).then(function (r) { msg.textContent = ''; render(r); })
+      .catch(function () { msg.textContent = 'تعذر الاتصال.'; });
+  });
+
+  document.getElementById('gen').addEventListener('click', function () {
+    var t = tok.value.trim();
+    var n = parseInt(document.getElementById('cnt').value, 10) || 10;
+    var note = document.getElementById('note').value.trim() || null;
+    msg.textContent = 'جاري التوليد…';
+    rpc('admin_create_codes', { p_token: t, p_count: n, p_note: note }).then(function (r) { msg.textContent = ''; render(r); })
+      .catch(function () { msg.textContent = 'تعذر الاتصال.'; });
+  });
+})();
+</script>
+</body>
+</html>
