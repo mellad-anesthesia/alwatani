@@ -1,4 +1,4 @@
-var CACHE = 'qbn-v6';
+var CACHE = 'qbn-v7';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'data.js', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',

@@ -62,7 +62,7 @@
       subFreeLabel: 'مجاناً', subFreeText: 'عينة {s} أسئلة من كل مادة، وصفحة «كل ما تحتاج تعرفه».',
       subPaidLabel: 'بالاشتراك', subPaidText: 'كل الأسئلة ({n})، والامتحان التجريبي، والتقرير بعد كل امتحان.',
       subStepsTitle: 'كيف تشترك', subSteps: ['ادفع ٥٠٠٠ دينار عبر سوبر كي أو زين كاش', 'أرسل صورة التحويل على واتساب', 'يوصلك رمز الفتح، اكتبه في صفحة الاشتراك ويفتح البنك'],
-      subCta: 'افتح البنك الكامل · ٥٠٠٠ دينار', subUnlocked: 'البنك الكامل مفتوح على هذا الجهاز',
+      subCta: 'اضغط هنا لفتح كل الميزات', subUnlocked: 'البنك الكامل مفتوح على هذا الجهاز',
       insideEntry: 'شنو داخل المنصة', insideEntrySub: '{n} سؤالاً الآن · عينة {s} مجاناً من كل مادة',
       insideTitle: 'شنو داخل المنصة', insideSub: 'الأرقام من البنك نفسه، مو مكتوبة بيد. كل ما نضيف أسئلة تتغير وحدها.',
       insideFree: 'مجاناً', insidePaid: 'بالاشتراك', insideTotal: 'المجموع',
@@ -76,7 +76,7 @@
       qrLabel: 'امسح الكيو آر وادفع', zainLabel: 'أو حوّل على رقم زين كاش', copyLabel: 'نسخ', copied: 'تم النسخ', waLabel: 'أرسل صورة التحويل على واتساب',
       stepLabel: 'الخطوات', steps: ['ادفع بالمبلغ أعلاه عبر زين كاش أو سوبر كي', 'أرسل صورة التحويل على واتساب', 'يوصلك رمز الفتح، اكتبه هنا ويفتح البنك'],
       codeLabel: 'رمز الفتح', codeHint: 'الرمز يفتح البنك على هذا الجهاز فقط، ولا يعمل على جهاز ثانٍ.',
-      codeBtn: 'فتح', msgInvalid: 'الرمز غير صحيح. تأكد من كتابته كاملاً.', msgOther: 'هذا الرمز مستخدم على جهاز آخر، ولا يعمل على جهاز ثانٍ.', msgNet: 'ما قدرنا نتصل بالخادم. تحقق من الإنترنت وحاول مرة أخرى.',
+      codeBtn: 'اضغط هنا لفتح كل الميزات', msgInvalid: 'الرمز غير صحيح. تأكد من كتابته كاملاً.', msgOther: 'هذا الرمز مستخدم على جهاز آخر، ولا يعمل على جهاز ثانٍ.', msgNet: 'ما قدرنا نتصل بالخادم. تحقق من الإنترنت وحاول مرة أخرى.',
       fromSample: 'خلصت العينة المجانية. الباقي بانتظارك.', fromExam: 'الامتحان التجريبي يحتاج رمز الفتح.', unlockedNote2: 'تقدر الآن تدرس كل الأسئلة وتدخل الامتحان التجريبي وتشوف تقرير أضعف المواضيع.',
       degreeLabel: 'الدرجة',
       groupLabel: 'التخصص',
@@ -126,7 +126,7 @@
       subFreeLabel: 'Free', subFreeText: 'A {s}-question sample from each paper, plus the "What you need to know" page.',
       subPaidLabel: 'Subscribed', subPaidText: 'Every question ({n}), the mock exam and the report after each exam.',
       subStepsTitle: 'How to subscribe', subSteps: ['Pay 5,000 IQD with SuperQi or ZainCash', 'Send the transfer screenshot on WhatsApp', 'You get an unlock code; enter it on the subscription page and the bank opens'],
-      subCta: 'Unlock the full bank · 5,000 IQD', subUnlocked: 'The full bank is unlocked on this device',
+      subCta: 'Press here to open all the features', subUnlocked: 'The full bank is unlocked on this device',
       insideEntry: 'What is inside', insideEntrySub: '{n} questions now, {s} free from each paper',
       insideTitle: 'What is inside the platform', insideSub: 'These numbers are counted from the bank itself, not typed by hand, so they change on their own as questions are added.',
       insideFree: 'Free', insidePaid: 'Subscribed', insideTotal: 'Total',
@@ -140,7 +140,7 @@
       qrLabel: 'Scan the QR and pay', zainLabel: 'Or transfer to the ZainCash number', copyLabel: 'Copy', copied: 'Copied', waLabel: 'Send the transfer screenshot on WhatsApp',
       stepLabel: 'How it works', steps: ['Pay the amount above with ZainCash or SuperQi', 'Send the transfer screenshot on WhatsApp', 'You get an unlock code, enter it here and everything opens'],
       codeLabel: 'Unlock code', codeHint: 'The code opens the bank on this device only and will not work on a second one.',
-      codeBtn: 'Unlock', msgInvalid: 'That code is not valid. Check that you typed all of it.', msgOther: 'This code is already used on another device and will not work on a second one.', msgNet: 'We could not reach the server. Check your connection and try again.',
+      codeBtn: 'Press here to open all the features', msgInvalid: 'That code is not valid. Check that you typed all of it.', msgOther: 'This code is already used on another device and will not work on a second one.', msgNet: 'We could not reach the server. Check your connection and try again.',
       fromSample: 'You finished the free sample. The rest is waiting.', fromExam: 'The mock exam needs an unlock code.', unlockedNote2: 'You can now study every question, take the mock exam and see your weak-topic report.',
       degreeLabel: 'Degree',
       groupLabel: 'Specialisation',
@@ -414,7 +414,7 @@
       '<h2 class="hero">' + esc(t('insideTitle')) + '</h2>' +
       '<p class="sub">' + esc(t('insideSub')) + '</p>' +
       '<div class="stack mt16">' + rows + '</div>' +
-      '<div class="grow"><b>' + esc(t('insideGrow')) + '</b><span>' + esc(t('insideTarget')) + '</span></div>' +
+      '<div class="growbox"><b>' + esc(t('insideGrow')) + '</b><span>' + esc(t('insideTarget')) + '</span></div>' +
       '<div class="card mt16" style="padding:18px"><h3 class="sec">' + esc(t('insideFeatTitle')) + '</h3>' +
         '<ul class="offer mt8">' + feats + '</ul></div>' +
       '<button class="btn btn-primary mt16" data-act="unlock">' + esc(t('insideCta')) + '</button>' +
@@ -792,7 +792,8 @@
         '<div class="field"><label for="code">' + esc(t('codeLabel')) + '</label>' +
           '<input id="code" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="WAT-XXXX-XXXX" dir="ltr">' +
           '<p class="hint">' + esc(t('codeHint')) + '</p></div>' + msg +
-        '<button class="btn btn-primary mt16" data-act="unlockSubmit">' + esc(t('codeBtn')) + '</button>' +
+        '<p class="priceline">' + esc(t('priceLabel')) + ' <b dir="ltr">' + CONFIG.price.toLocaleString('en-US') + '</b> ' + esc(t('priceCur')) + ' · ' + esc(t('launchNote')) + '</p>' +
+        '<button class="btn btn-primary" data-act="unlockSubmit">' + esc(t('codeBtn')) + '</button>' +
       '</div>' +
       '<p class="fineprint">' + t('disclaimer') + '</p>' +
     '</div>';
