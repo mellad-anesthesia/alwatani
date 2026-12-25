@@ -792,7 +792,7 @@
         '<div class="field"><label for="code">' + esc(t('codeLabel')) + '</label>' +
           '<input id="code" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="WAT-XXXX-XXXX" dir="ltr"></div>' +
         '<div class="field"><label for="phone">' + esc(t('phoneLabel')) + '</label>' +
-          '<input id="phone" type="tel" inputmode="tel" autocomplete="tel" spellcheck="false" placeholder="07XX XXX XXXX" dir="ltr">' +
+          '<input id="phone" type="tel" inputmode="tel" autocomplete="tel" spellcheck="false" placeholder="07XX XXX XXXX أو +968 …" dir="ltr">' +
           '<p class="hint">' + esc(t('phoneHint')) + '</p></div>' + msg +
         '<p class="priceline">' + esc(t('priceLabel')) + ' <b dir="ltr">' + CONFIG.price.toLocaleString('en-US') + '</b> ' + esc(t('priceCur')) + ' · ' + esc(t('launchNote')) + '</p>' +
         '<button class="btn btn-primary" data-act="unlockSubmit">' + esc(t('codeBtn')) + '</button>' +
@@ -808,7 +808,7 @@
     var val = ((inp && inp.value) || '').trim().toUpperCase();
     var ph = ((pin && pin.value) || '').trim();
     if (!val) { redeemMsg = t('msgInvalid'); render(); return; }
-    if (ph.replace(/\D/g, '').length < 10) { redeemMsg = t('msgPhone'); render(); return; }
+    if (ph.replace(/\D/g, '').length < 7) { redeemMsg = t('msgPhone'); render(); return; }
     redeemMsg = '';
     redeemCode(val, ph, function (res) {
       if (res && res.ok) {
