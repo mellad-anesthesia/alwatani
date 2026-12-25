@@ -62,13 +62,13 @@
     var used = codes.filter(function (c) { return c.used; }).length;
     var rows = codes.map(function (c) {
       return '<tr><td><code>' + c.code + '</code></td><td>' + (c.used ? 'مستخدم' : 'غير مستخدم') +
-        '</td><td dir="ltr">' + (c.phone || '—') + '</td><td dir="ltr">' +
+        '</td><td dir="ltr">' + (c.phone || '—') + '</td><td dir="ltr">' + (c.device_label || '—') + '</td><td dir="ltr">' +
         (c.used_at ? c.used_at.slice(0, 16).replace('T', ' ') : '—') + '</td><td>' + (c.note || '') +
         '</td><td><input class="rb" data-code="' + c.code + '" placeholder="رقم جديد" dir="ltr">' +
         '<button class="btn btn-ghost btn-sm rebind" data-code="' + c.code + '">ربط</button></td></tr>';
     }).join('');
     out.innerHTML = '<p class="note">المجموع ' + codes.length + ' · مستخدم ' + used + ' · متاح ' + (codes.length - used) + '</p>' +
-      '<div class="card" style="padding:6px 10px;overflow:auto"><table><thead><tr><th>الكود</th><th>الحالة</th><th>رقم الموبايل</th><th>وقت الاستخدام</th><th>ملاحظة</th><th>تغيير الرقم</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      '<div class="card" style="padding:6px 10px;overflow:auto"><table><thead><tr><th>الكود</th><th>الحالة</th><th>رقم الموبايل</th><th>الجهاز</th><th>وقت الاستخدام</th><th>ملاحظة</th><th>تغيير الرقم</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   document.getElementById('load').addEventListener('click', function () {

@@ -206,12 +206,29 @@
     }
     return id;
   }
+  function deviceLabel() {
+    var ua = navigator.userAgent || '';
+    var os = /iPhone|iPod/.test(ua) ? 'iPhone'
+      : /iPad/.test(ua) ? 'iPad'
+      : /Android/.test(ua) ? 'Android'
+      : /Windows/.test(ua) ? 'Windows'
+      : /Macintosh|Mac OS X/.test(ua) ? 'Mac'
+      : /Linux/.test(ua) ? 'Linux' : 'Other';
+    var br = /Edg\//.test(ua) ? 'Edge'
+      : /OPR\/|Opera/.test(ua) ? 'Opera'
+      : /SamsungBrowser/.test(ua) ? 'Samsung Internet'
+      : /Chrome\//.test(ua) ? 'Chrome'
+      : /Firefox\//.test(ua) ? 'Firefox'
+      : /Safari\//.test(ua) ? 'Safari' : 'Browser';
+    return os + ' · ' + br;
+  }
+
   function redeemCode(code, phone, cb) {
     if (!window.fetch) { cb({ ok: false, reason: 'network' }); return; }
     window.fetch(CONFIG.supabaseUrl + '/rest/v1/rpc/redeem_code', {
       method: 'POST',
       headers: { 'apikey': CONFIG.supabaseKey, 'Authorization': 'Bearer ' + CONFIG.supabaseKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_code: code, p_phone: phone, p_device: deviceId() })
+      body: JSON.stringify({ p_code: code, p_phone: phone, p_device: deviceId(), p_device_label: deviceLabel() })
     }).then(function (r) { return r.json(); }).then(function (j) { cb(j || { ok: false, reason: 'network' }); })
       .catch(function () { cb({ ok: false, reason: 'network' }); });
   }
