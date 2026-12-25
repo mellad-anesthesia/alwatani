@@ -26,6 +26,7 @@
       <button class="btn btn-primary btn-sm" id="load">عرض الأكواد</button></div>
     <div class="row"><input id="cnt" class="small" type="number" value="10" min="1" max="100">
       <input id="note" placeholder="ملاحظة (اختياري)">
+      <input id="newphone" placeholder="رقم الموبايل (اختياري)" dir="ltr">
       <button class="btn btn-ghost btn-sm" id="gen">توليد أكواد</button></div>
     <p id="msg" class="hint"></p>
   </div>
@@ -61,11 +62,13 @@
     var used = codes.filter(function (c) { return c.used; }).length;
     var rows = codes.map(function (c) {
       return '<tr><td><code>' + c.code + '</code></td><td>' + (c.used ? 'مستخدم' : 'غير مستخدم') +
-        '</td><td dir="ltr">' + (c.bound_device_id || '—') + '</td><td dir="ltr">' +
-        (c.used_at ? c.used_at.slice(0, 16).replace('T', ' ') : '—') + '</td><td>' + (c.note || '') + '</td></tr>';
+        '</td><td dir="ltr">' + (c.phone || '—') + '</td><td dir="ltr">' +
+        (c.used_at ? c.used_at.slice(0, 16).replace('T', ' ') : '—') + '</td><td>' + (c.note || '') +
+        '</td><td><input class="rb" data-code="' + c.code + '" placeholder="رقم جديد" dir="ltr">' +
+        '<button class="btn btn-ghost btn-sm rebind" data-code="' + c.code + '">ربط</button></td></tr>';
     }).join('');
     out.innerHTML = '<p class="note">المجموع ' + codes.length + ' · مستخدم ' + used + ' · متاح ' + (codes.length - used) + '</p>' +
-      '<div class="card" style="padding:6px 10px;overflow:auto"><table><thead><tr><th>الكود</th><th>الحالة</th><th>الجهاز</th><th>وقت الاستخدام</th><th>ملاحظة</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      '<div class="card" style="padding:6px 10px;overflow:auto"><table><thead><tr><th>الكود</th><th>الحالة</th><th>رقم الموبايل</th><th>وقت الاستخدام</th><th>ملاحظة</th><th>تغيير الرقم</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   document.getElementById('load').addEventListener('click', function () {
@@ -81,8 +84,26 @@
     var n = parseInt(document.getElementById('cnt').value, 10) || 10;
     var note = document.getElementById('note').value.trim() || null;
     msg.textContent = 'جاري التوليد…';
-    rpc('admin_create_codes', { p_token: t, p_count: n, p_note: note }).then(function (r) { msg.textContent = ''; render(r); })
+    var phone = document.getElementById('newphone').value.trim() || null;
+    rpc('admin_create_codes', { p_token: t, p_count: n, p_note: note, p_phone: phone }).then(function (r) { msg.textContent = ''; render(r); })
       .catch(function () { msg.textContent = 'تعذر الاتصال.'; });
+  });
+
+  out.addEventListener('click', function (e) {
+    var b = e.target.closest('.rebind');
+    if (!b) return;
+    var code = b.getAttribute('data-code');
+    var inp = out.querySelector('.rb[data-code="' + code + '"]');
+    var ph = (inp && inp.value || '').trim();
+    if (!ph) { msg.textContent = 'اكتب الرقم الجديد أولاً.'; return; }
+    var t = tok.value.trim();
+    msg.textContent = 'جاري الربط…';
+    rpc('admin_set_phone', { p_token: t, p_code: code, p_phone: ph }).then(function (r) {
+      msg.textContent = '';
+      if (r && r.ok) { msg.textContent = 'تم ربط ' + r.code + ' بالرقم ' + r.phone; }
+      else { msg.textContent = r && r.reason === 'bad_phone' ? 'الرقم غير صالح.' : 'ما صار الربط.'; }
+      rpc('admin_list_codes', { p_token: t }).then(render);
+    }).catch(function () { msg.textContent = 'تعذر الاتصال.'; });
   });
 })();
 </script>

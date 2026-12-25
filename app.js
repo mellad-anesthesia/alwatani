@@ -75,8 +75,8 @@
       priceLabel: 'سعر الإطلاق', priceTba: 'يُعلن قريباً', priceTbaNote: 'راسلنا على واتساب', priceCur: 'دينار عراقي', launchNote: 'سعر الإطلاق لأول ٥٠ طالباً · اشتراك واحد يفتح المواد الثلاث',
       qrLabel: 'امسح الكيو آر وادفع', zainLabel: 'أو حوّل على رقم سوبر كي', copyLabel: 'انسخ الرقم', copied: 'تم النسخ', waLabel: 'أرسل صورة التحويل على واتساب',
       stepLabel: 'الخطوات', steps: ['ادفع المبلغ أعلاه عبر سوبر كي — امسح الكيو آر أو حوّل على الرقم', 'أرسل صورة التحويل على واتساب', 'يوصلك رمز الفتح، اكتبه هنا ويفتح البنك'],
-      codeLabel: 'رمز الفتح', codeHint: 'الرمز يفتح البنك على هذا الجهاز فقط، ولا يعمل على جهاز ثانٍ.',
-      codeBtn: 'اضغط هنا لفتح كل الميزات', msgInvalid: 'الرمز غير صحيح. تأكد من كتابته كاملاً.', msgOther: 'هذا الرمز مستخدم على جهاز آخر، ولا يعمل على جهاز ثانٍ.', msgNet: 'ما قدرنا نتصل بالخادم. تحقق من الإنترنت وحاول مرة أخرى.',
+      codeLabel: 'رمز الفتح', phoneLabel: 'رقم الموبايل', phoneHint: 'نفس الرقم الذي أرسلته على واتساب. الرمز يفتح مع رقمك فقط، وعلى أي جهاز تستخدمه.', changedNum: 'غيّرت رقمك؟ راسلنا على واتساب.',
+      codeBtn: 'اضغط هنا لفتح كل الميزات', msgInvalid: 'الرمز غير صحيح. تأكد من كتابته كاملاً.', msgOther: 'هذا الرمز مسجل على رقم ثاني. تأكد من رقمك، وإذا غيّرت رقمك راسلنا على واتساب.', msgPhone: 'اكتب رقم الموبايل الذي أرسلته على واتساب.', msgNet: 'ما قدرنا نتصل بالخادم. تحقق من الإنترنت وحاول مرة أخرى.',
       fromSample: 'خلصت العينة المجانية. الباقي بانتظارك.', fromExam: 'الامتحان التجريبي يحتاج رمز الفتح.', unlockedNote2: 'تقدر الآن تدرس كل الأسئلة وتدخل الامتحان التجريبي وتشوف تقرير أضعف المواضيع.',
       degreeLabel: 'الدرجة',
       groupLabel: 'التخصص',
@@ -139,8 +139,8 @@
       priceLabel: 'Launch price', priceTba: 'Announced soon', priceTbaNote: 'Message us on WhatsApp', priceCur: 'Iraqi dinars', launchNote: 'Launch price for the first 50 students · one subscription covers all three papers',
       qrLabel: 'Scan the QR and pay', zainLabel: 'Or transfer to the SuperQi number', copyLabel: 'Copy number', copied: 'Copied', waLabel: 'Send the transfer screenshot on WhatsApp',
       stepLabel: 'How it works', steps: ['Pay the amount above with SuperQi — scan the QR or transfer to the number', 'Send the transfer screenshot on WhatsApp', 'You get an unlock code, enter it here and everything opens'],
-      codeLabel: 'Unlock code', codeHint: 'The code opens the bank on this device only and will not work on a second one.',
-      codeBtn: 'Press here to open all the features', msgInvalid: 'That code is not valid. Check that you typed all of it.', msgOther: 'This code is already used on another device and will not work on a second one.', msgNet: 'We could not reach the server. Check your connection and try again.',
+      codeLabel: 'Unlock code', phoneLabel: 'Your phone number', phoneHint: 'The same number you sent on WhatsApp. The code opens with your number only, on any device you use.', changedNum: 'Changed your number? Message us on WhatsApp.',
+      codeBtn: 'Press here to open all the features', msgInvalid: 'That code is not valid. Check that you typed all of it.', msgOther: 'This code is registered to a different number. Check your number, or message us on WhatsApp if you changed it.', msgPhone: 'Enter the phone number you sent on WhatsApp.', msgNet: 'We could not reach the server. Check your connection and try again.',
       fromSample: 'You finished the free sample. The rest is waiting.', fromExam: 'The mock exam needs an unlock code.', unlockedNote2: 'You can now study every question, take the mock exam and see your weak-topic report.',
       degreeLabel: 'Degree',
       groupLabel: 'Specialisation',
@@ -206,12 +206,12 @@
     }
     return id;
   }
-  function redeemCode(code, cb) {
+  function redeemCode(code, phone, cb) {
     if (!window.fetch) { cb({ ok: false, reason: 'network' }); return; }
     window.fetch(CONFIG.supabaseUrl + '/rest/v1/rpc/redeem_code', {
       method: 'POST',
       headers: { 'apikey': CONFIG.supabaseKey, 'Authorization': 'Bearer ' + CONFIG.supabaseKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_code: code, p_device: deviceId() })
+      body: JSON.stringify({ p_code: code, p_phone: phone, p_device: deviceId() })
     }).then(function (r) { return r.json(); }).then(function (j) { cb(j || { ok: false, reason: 'network' }); })
       .catch(function () { cb({ ok: false, reason: 'network' }); });
   }
@@ -790,10 +790,13 @@
       '</div>' +
       '<div class="card sheet mt16">' +
         '<div class="field"><label for="code">' + esc(t('codeLabel')) + '</label>' +
-          '<input id="code" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="WAT-XXXX-XXXX" dir="ltr">' +
-          '<p class="hint">' + esc(t('codeHint')) + '</p></div>' + msg +
+          '<input id="code" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="WAT-XXXX-XXXX" dir="ltr"></div>' +
+        '<div class="field"><label for="phone">' + esc(t('phoneLabel')) + '</label>' +
+          '<input id="phone" type="tel" inputmode="tel" autocomplete="tel" spellcheck="false" placeholder="07XX XXX XXXX" dir="ltr">' +
+          '<p class="hint">' + esc(t('phoneHint')) + '</p></div>' + msg +
         '<p class="priceline">' + esc(t('priceLabel')) + ' <b dir="ltr">' + CONFIG.price.toLocaleString('en-US') + '</b> ' + esc(t('priceCur')) + ' · ' + esc(t('launchNote')) + '</p>' +
         '<button class="btn btn-primary" data-act="unlockSubmit">' + esc(t('codeBtn')) + '</button>' +
+        '<p class="changenum"><a href="https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(state.lang === 'ar' ? 'غيرت رقمي، أحتاج مساعدة برمز الفتح' : 'I changed my number, I need help with my unlock code') + '" target="_blank" rel="noopener">' + esc(t('changedNum')) + '</a></p>' +
       '</div>' +
       '<p class="fineprint">' + t('disclaimer') + '</p>' +
     '</div>';
@@ -801,10 +804,13 @@
 
   function doUnlock() {
     var inp = document.getElementById('code');
+    var pin = document.getElementById('phone');
     var val = ((inp && inp.value) || '').trim().toUpperCase();
+    var ph = ((pin && pin.value) || '').trim();
     if (!val) { redeemMsg = t('msgInvalid'); render(); return; }
+    if (ph.replace(/\D/g, '').length < 10) { redeemMsg = t('msgPhone'); render(); return; }
     redeemMsg = '';
-    redeemCode(val, function (res) {
+    redeemCode(val, ph, function (res) {
       if (res && res.ok) {
         state.unlocked = true;
         unlockErr = false;
@@ -814,7 +820,9 @@
         window.scrollTo(0, 0);
       } else {
         var reason = (res && res.reason) || 'invalid';
-        redeemMsg = reason === 'other_device' ? t('msgOther') : (reason === 'network' ? t('msgNet') : t('msgInvalid'));
+        redeemMsg = reason === 'other_phone' || reason === 'other_device' ? t('msgOther')
+          : reason === 'bad_phone' ? t('msgPhone')
+          : reason === 'network' ? t('msgNet') : t('msgInvalid');
         render();
       }
     });
