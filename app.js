@@ -57,6 +57,12 @@
       infoEntry: 'كل ما تحتاج تعرفه عن الامتحان',
       infoEntrySub: 'الحجز، الأجور، صلاحية الشهادة، ودرجة النجاح لتخصصك.',
       sampleBadge: 'عينة مجانية', sampleNote: 'تشاهد {n} أسئلة من {m} في هذه المادة. البنك الكامل والامتحان التجريبي والتقرير بعد رمز الفتح.', unlockCta: 'افتح البنك الكامل',
+      subEyebrow: 'الاشتراك', subTitle: 'افتح البنك الكامل', subLead: 'اشتراك واحد يفتح المواد الثلاث على جهازك.',
+      subBenefits: ['كل أسئلة المواد الثلاث، ١٤٠ سؤالاً بشرح لكل جواب', 'امتحان تجريبي بمؤقته، بلا حد لعدد المرات', 'تقرير أضعف المواضيع بعد كل امتحان', 'يبقى مفتوحاً على جهازك'],
+      subFreeLabel: 'مجاناً', subFreeText: 'عينة ١٠ أسئلة من كل مادة، وصفحة «كل ما تحتاج تعرفه».',
+      subPaidLabel: 'بالاشتراك', subPaidText: 'كل الأسئلة (١٤٠)، والامتحان التجريبي، والتقرير بعد كل امتحان.',
+      subStepsTitle: 'كيف تشترك', subSteps: ['ادفع ٥٠٠٠ دينار عبر سوبر كي أو زين كاش', 'أرسل صورة التحويل على واتساب', 'يوصلك رمز الفتح، اكتبه في صفحة الاشتراك ويفتح البنك'],
+      subCta: 'افتح البنك الكامل · ٥٠٠٠ دينار', subUnlocked: 'البنك الكامل مفتوح على هذا الجهاز',
       offerTitle: 'افتح البنك الكامل', offerSub: 'رمز واحد يفتح كل شي على هذا الجهاز.',
       offerItems: ['كل أسئلة المواد الثلاث، ١٤٠ سؤالاً بشرح لكل جواب', 'الامتحان التجريبي بمؤقته', 'تقرير أضعف المواضيع بعد كل امتحان', 'تقدّمك محفوظ على جهازك', 'الرمز يعمل على جهاز واحد فقط'],
       priceLabel: 'سعر الإطلاق', priceTba: 'يُعلن قريباً', priceTbaNote: 'راسلنا على واتساب', priceCur: 'دينار عراقي', launchNote: 'سعر الإطلاق لأول ٥٠ طالباً · اشتراك واحد يفتح المواد الثلاث',
@@ -108,6 +114,12 @@
       infoEntry: 'What you need to know about the exam',
       infoEntrySub: 'Booking, fees, certificate validity and your pass mark.',
       sampleBadge: 'Free sample', sampleNote: 'You are seeing {n} of {m} questions in this paper. The full bank, the mock exam and the report come with an unlock code.', unlockCta: 'Unlock the full bank',
+      subEyebrow: 'Subscription', subTitle: 'Unlock the full bank', subLead: 'One subscription opens all three papers on your device.',
+      subBenefits: ['Every question in all three papers, 140 with an explanation each', 'The timed mock exam, as many times as you like', 'The weak-topic report after each exam', 'It stays open on your device'],
+      subFreeLabel: 'Free', subFreeText: 'A 10-question sample from each paper, plus the "What you need to know" page.',
+      subPaidLabel: 'Subscribed', subPaidText: 'Every question (140), the mock exam and the report after each exam.',
+      subStepsTitle: 'How to subscribe', subSteps: ['Pay 5,000 IQD with SuperQi or ZainCash', 'Send the transfer screenshot on WhatsApp', 'You get an unlock code; enter it on the subscription page and the bank opens'],
+      subCta: 'Unlock the full bank · 5,000 IQD', subUnlocked: 'The full bank is unlocked on this device',
       offerTitle: 'Unlock the full bank', offerSub: 'One code opens everything on this device.',
       offerItems: ['Every question in all three papers, 140 with explanations', 'The timed mock exam', 'The weak-topic report after each exam', 'Your progress saved on this device', 'The code works on one device only'],
       priceLabel: 'Launch price', priceTba: 'Announced soon', priceTbaNote: 'Message us on WhatsApp', priceCur: 'Iraqi dinars', launchNote: 'Launch price for the first 50 students · one subscription covers all three papers',
@@ -294,6 +306,29 @@
 
     var strip = '<div class="strip">' + t('strip').map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
 
+    var sub = state.unlocked
+      ? '<div class="card subok"><span class="oktick">✓</span><span>' + esc(t('subUnlocked')) + '</span></div>'
+      : '<div class="card subblock">' +
+          '<span class="sk">' + esc(t('subEyebrow')) + '</span>' +
+          '<h3>' + esc(t('subTitle')) + '</h3>' +
+          '<p class="slead">' + esc(t('subLead')) + '</p>' +
+          '<ul class="offer">' + t('subBenefits').map(function (x) {
+            return '<li><span class="tick">✓</span><span>' + esc(x) + '</span></li>';
+          }).join('') + '</ul>' +
+          '<div class="subprice"><span class="pl">' + esc(t('priceLabel')) + '</span>' +
+            '<b dir="ltr">' + CONFIG.price.toLocaleString('en-US') + '</b>' +
+            '<span class="cur">' + esc(t('priceCur')) + '</span>' +
+            '<span class="lnote">' + esc(t('launchNote')) + '</span></div>' +
+          '<div class="fvp">' +
+            '<div class="r free"><b>' + esc(t('subFreeLabel')) + '</b><span>' + esc(t('subFreeText')) + '</span></div>' +
+            '<div class="r paid"><b>' + esc(t('subPaidLabel')) + '</b><span>' + esc(t('subPaidText')) + '</span></div>' +
+          '</div>' +
+          '<div><h3 class="sec">' + esc(t('subStepsTitle')) + '</h3><ul class="steps">' + t('subSteps').map(function (x, i) {
+            return '<li><span class="num">' + (i + 1) + '</span><span>' + esc(x) + '</span></li>';
+          }).join('') + '</ul></div>' +
+          '<button class="btn btn-primary" data-act="unlock">' + esc(t('subCta')) + '</button>' +
+        '</div>';
+
     var mock = '<div class="card mockcta">' +
       '<h3>' + esc(t('exam')) + '</h3>' +
       '<p>' + esc(state.lang === 'ar'
@@ -307,7 +342,7 @@
       '<span class="eyebrow">' + esc(t('eyebrow')) + '</span>' +
       '<h2 class="hero">' + esc(t('hero')) + '</h2>' +
       '<p class="sub">' + esc(t('heroSub')) + '</p>' + strip +
-      '<div class="stack mt16">' + cards + '</div>' + mock +
+      '<div class="stack mt16">' + cards + '</div>' + sub + mock +
       '<button class="subj card mt16" data-act="info">' +
         '<span class="tile">' + infoIcon() + '</span>' +
         '<span class="subj-main"><span class="subj-name">' + esc(t('infoEntry')) + '</span>' +
