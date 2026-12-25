@@ -1,0 +1,18 @@
+{
+  "name": "الامتحان الوطني — تدريب الدراسات العليا",
+  "short_name": "الامتحان الوطني",
+  "description": "أسئلة تدريبية أصلية للامتحان الوطني: الإنكليزي والعربي والحاسوب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6EE",
+  "theme_color": "#FAF6EE",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
