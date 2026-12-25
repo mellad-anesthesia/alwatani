@@ -11,7 +11,9 @@
       arabic:   { questions: 60, minutes: 60 },
       computer: { questions: 40, minutes: 60 }
     },
-    key: 'qbn.v1',
+    key: 'qbn.v2',
+    oldKey: 'qbn.v1',
+    graceDays: 7,          // how long a verified device may work offline before it must reach the server again
     supabaseUrl: 'https://fmfcgvsqaydarsvuxtql.supabase.co',
     supabaseKey: 'sb_publishable_1-S7bkO46TAiymsrrsMzDw_o2nvfVgI',
     sample: 10,              // free questions per paper, no code needed
@@ -76,7 +78,7 @@
       qrLabel: 'امسح الكيو آر وادفع', zainLabel: 'أو حوّل على رقم سوبر كي', copyLabel: 'انسخ الرقم', copied: 'تم النسخ', waLabel: 'راسلنا على واتساب',
       stepLabel: 'الخطوات', steps: ['حوّل المبلغ على سوبر كي.', 'انتظر — نبعثلك كود خاص بك على واتساب.', 'اكتب الكود بالخانة، وينفتح البنك.'],
       codeLabel: 'رمز الفتح', phoneLabel: 'رقم الموبايل', phoneHint: 'نفس الرقم الذي أرسلته على واتساب. الرمز يفتح مع رقمك فقط، وعلى أي جهاز تستخدمه.', changedNum: 'غيّرت رقمك؟ راسلنا على واتساب.',
-      codeBtn: 'اضغط هنا لفتح كل الميزات', msgInvalid: 'الرمز غير صحيح. تأكد من كتابته كاملاً.', msgOther: 'هذا الرمز مسجل على رقم ثاني. تأكد من رقمك، وإذا غيّرت رقمك راسلنا على واتساب.', msgPhone: 'اكتب رقم الموبايل الذي أرسلته على واتساب.', msgNet: 'ما قدرنا نتصل بالخادم. تحقق من الإنترنت وحاول مرة أخرى.',
+      codeBtn: 'اضغط هنا لفتح كل الميزات', msgInvalid: 'الرمز غير صحيح. تأكد من كتابته كاملاً.', msgOther: 'هذا الرمز مسجل على رقم ثاني. تأكد من رقمك، وإذا غيّرت رقمك راسلنا على واتساب.', msgPhone: 'اكتب رقم الموبايل الذي أرسلته على واتساب.', msgRevoked: 'الرمز المسجل على هذا الجهاز ما عاد صالحاً. اكتب رمزك ورقمك مرة ثانية، وإذا صار خطأ راسلنا على واتساب.', msgNet: 'ما قدرنا نتصل بالخادم. تحقق من الإنترنت وحاول مرة أخرى.',
       fromSample: 'خلصت العينة المجانية. الباقي بانتظارك.', fromExam: 'الامتحان التجريبي يحتاج رمز الفتح.', unlockedNote2: 'تقدر الآن تدرس كل الأسئلة وتدخل الامتحان التجريبي وتشوف تقرير أضعف المواضيع.',
       degreeLabel: 'الدرجة',
       groupLabel: 'التخصص',
@@ -140,7 +142,7 @@
       qrLabel: 'Scan the QR and pay', zainLabel: 'Or transfer to the SuperQi number', copyLabel: 'Copy number', copied: 'Copied', waLabel: 'Message us on WhatsApp',
       stepLabel: 'How it works', steps: ['Transfer the amount with SuperQi.', 'Wait — we send you your own code on WhatsApp.', 'Enter the code in the box and the bank opens.'],
       codeLabel: 'Unlock code', phoneLabel: 'Your phone number', phoneHint: 'The same number you sent on WhatsApp. The code opens with your number only, on any device you use.', changedNum: 'Changed your number? Message us on WhatsApp.',
-      codeBtn: 'Press here to open all the features', msgInvalid: 'That code is not valid. Check that you typed all of it.', msgOther: 'This code is registered to a different number. Check your number, or message us on WhatsApp if you changed it.', msgPhone: 'Enter the phone number you sent on WhatsApp.', msgNet: 'We could not reach the server. Check your connection and try again.',
+      codeBtn: 'Press here to open all the features', msgInvalid: 'That code is not valid. Check that you typed all of it.', msgOther: 'This code is registered to a different number. Check your number, or message us on WhatsApp if you changed it.', msgPhone: 'Enter the phone number you sent on WhatsApp.', msgRevoked: 'The code saved on this device is no longer valid. Enter your code and number again, or message us on WhatsApp.', msgNet: 'We could not reach the server. Check your connection and try again.',
       fromSample: 'You finished the free sample. The rest is waiting.', fromExam: 'The mock exam needs an unlock code.', unlockedNote2: 'You can now study every question, take the mock exam and see your weak-topic report.',
       degreeLabel: 'Degree',
       groupLabel: 'Specialisation',
@@ -166,9 +168,24 @@
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(CONFIG.key) || '{}') || {}; } catch (e) { saved = {}; }
 
+  // One-time carry-over from the old key: study progress and language only.
+  // The old "unlocked" flag is deliberately never copied, so a device that was
+  // unlocked by the old demo code has to redeem a real code once.
+  if (!saved.migrated) {
+    var old = {};
+    try { old = JSON.parse(localStorage.getItem(CONFIG.oldKey) || '{}') || {}; } catch (e) { old = {}; }
+    if (!saved.progress && old.progress) saved.progress = old.progress;
+    if (!saved.lang && old.lang) saved.lang = old.lang;
+    if (!saved.last && old.last) saved.last = old.last;
+    saved.migrated = 1;
+  }
+
   var state = {
     lang: saved.lang === 'en' ? 'en' : 'ar',
     unlocked: !!saved.unlocked,
+    code: saved.code || null,
+    phone: saved.phone || null,
+    verifiedAt: saved.verifiedAt || 0,
     progress: saved.progress || {},
     last: saved.last || {}
   };
@@ -176,9 +193,33 @@
   function persist() {
     try {
       localStorage.setItem(CONFIG.key, JSON.stringify({
-        lang: state.lang, unlocked: state.unlocked, progress: state.progress, last: state.last
+        lang: state.lang, unlocked: state.unlocked, code: state.code, phone: state.phone,
+        verifiedAt: state.verifiedAt, progress: state.progress, last: state.last, migrated: 1
       }));
     } catch (e) {}
+  }
+
+  function graceLeft() {
+    if (!state.verifiedAt) return 0;
+    return state.verifiedAt + CONFIG.graceDays * 86400000 - Date.now();
+  }
+
+  function lockDevice() {
+    state.unlocked = false; state.code = null; state.phone = null; state.verifiedAt = 0;
+    persist();
+  }
+
+  // Ask the server whether this code still belongs to this phone.
+  function verifyUnlock(done) {
+    if (!state.code || !state.phone || !window.fetch) { done(false, 'none'); return; }
+    window.fetch(CONFIG.supabaseUrl + '/rest/v1/rpc/check_unlock', {
+      method: 'POST',
+      headers: { 'apikey': CONFIG.supabaseKey, 'Authorization': 'Bearer ' + CONFIG.supabaseKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_code: state.code, p_phone: state.phone })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok) { state.unlocked = true; state.verifiedAt = Date.now(); persist(); done(true, 'ok'); }
+      else { lockDevice(); done(false, 'revoked'); }
+    }).catch(function () { done(false, 'offline'); });
   }
 
   var route = { name: 'home' };
@@ -830,6 +871,9 @@
     redeemCode(val, ph, function (res) {
       if (res && res.ok) {
         state.unlocked = true;
+        state.code = val;
+        state.phone = ph;
+        state.verifiedAt = Date.now();
         unlockErr = false;
         persist();
         route = { name: 'subscribe' };
@@ -1009,6 +1053,14 @@
 
   /* ---------- boot ---------- */
   render();
+  if (state.code && state.phone) {
+    verifyUnlock(function (ok, why) {
+      if (ok) return;
+      if (why === 'offline' && graceLeft() > 0) return;   // still inside the offline window
+      if (why === 'offline') { redeemMsg = t('msgNet'); route = { name: 'subscribe' }; render(); window.scrollTo(0, 0); return; }
+      redeemMsg = t('msgRevoked'); route = { name: 'subscribe' }; render(); window.scrollTo(0, 0);
+    });
+  }
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () {});
