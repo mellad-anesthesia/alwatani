@@ -1,4 +1,4 @@
-var CACHE = 'qbn-v1';
+var CACHE = 'qbn-v3';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'data.js', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
@@ -14,12 +14,20 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  if (e.request.mode === 'navigate') {
+    e.respondWith(fetch(e.request).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      return res;
+    }).catch(function () { return caches.match('index.html'); }));
+    return;
+  }
   e.respondWith(caches.match(e.request).then(function (hit) {
     if (hit) return hit;
     return fetch(e.request).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
       return res;
-    }).catch(function () { return caches.match('index.html'); });
+    });
   }));
 });
