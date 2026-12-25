@@ -355,3 +355,5 @@ details.rev[open] summary::after{content:"−"}
 
 .priceline{margin:0 0 10px;text-align:center;font-size:13px;color:var(--ink-2);line-height:1.6}
 .priceline b{font-variant-numeric:tabular-nums;font-size:15px}
+
+.subblock .btn-primary{font-size:16.5px;padding:17px 18px;border-radius:var(--r-md)}
