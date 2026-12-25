@@ -15,7 +15,7 @@
     supabaseUrl: 'https://fmfcgvsqaydarsvuxtql.supabase.co',
     supabaseKey: 'sb_publishable_1-S7bkO46TAiymsrrsMzDw_o2nvfVgI',
     sample: 10,              // free questions per paper, no code needed
-    price: null,             // ← the owner has not set a price yet; shown as "to be announced"
+    price: 5000,             // IQD, one subscription for all three papers
     zaincash: '1020426928',
     whatsapp: '9647705059149'
   };
@@ -59,7 +59,7 @@
       sampleBadge: 'عينة مجانية', sampleNote: 'تشاهد {n} أسئلة من {m} في هذه المادة. البنك الكامل والامتحان التجريبي والتقرير بعد رمز الفتح.', unlockCta: 'افتح البنك الكامل',
       offerTitle: 'افتح البنك الكامل', offerSub: 'رمز واحد يفتح كل شي على هذا الجهاز.',
       offerItems: ['كل أسئلة المواد الثلاث، ١٤٠ سؤالاً بشرح لكل جواب', 'الامتحان التجريبي بمؤقته', 'تقرير أضعف المواضيع بعد كل امتحان', 'تقدّمك محفوظ على جهازك', 'الرمز يعمل على جهاز واحد فقط'],
-      priceLabel: 'السعر', priceTba: 'يُعلن قريباً', priceTbaNote: 'راسلنا على واتساب لمعرفة السعر الحالي', priceCur: 'دينار عراقي',
+      priceLabel: 'سعر الإطلاق', priceTba: 'يُعلن قريباً', priceTbaNote: 'راسلنا على واتساب', priceCur: 'دينار عراقي', launchNote: 'سعر الإطلاق لأول ٥٠ طالباً · اشتراك واحد يفتح المواد الثلاث',
       qrLabel: 'امسح الكيو آر وادفع', zainLabel: 'أو حوّل على رقم زين كاش', copyLabel: 'نسخ', copied: 'تم النسخ', waLabel: 'أرسل صورة التحويل على واتساب',
       stepLabel: 'الخطوات', steps: ['ادفع بالمبلغ أعلاه عبر زين كاش أو سوبر كي', 'أرسل صورة التحويل على واتساب', 'يوصلك رمز الفتح، اكتبه هنا ويفتح البنك'],
       codeLabel: 'رمز الفتح', codeHint: 'الرمز يفتح البنك على هذا الجهاز فقط، ولا يعمل على جهاز ثانٍ.',
@@ -110,7 +110,7 @@
       sampleBadge: 'Free sample', sampleNote: 'You are seeing {n} of {m} questions in this paper. The full bank, the mock exam and the report come with an unlock code.', unlockCta: 'Unlock the full bank',
       offerTitle: 'Unlock the full bank', offerSub: 'One code opens everything on this device.',
       offerItems: ['Every question in all three papers, 140 with explanations', 'The timed mock exam', 'The weak-topic report after each exam', 'Your progress saved on this device', 'The code works on one device only'],
-      priceLabel: 'Price', priceTba: 'Announced soon', priceTbaNote: 'Message us on WhatsApp for the current price', priceCur: 'Iraqi dinars',
+      priceLabel: 'Launch price', priceTba: 'Announced soon', priceTbaNote: 'Message us on WhatsApp', priceCur: 'Iraqi dinars', launchNote: 'Launch price for the first 50 students · one subscription covers all three papers',
       qrLabel: 'Scan the QR and pay', zainLabel: 'Or transfer to the ZainCash number', copyLabel: 'Copy', copied: 'Copied', waLabel: 'Send the transfer screenshot on WhatsApp',
       stepLabel: 'How it works', steps: ['Pay the amount above with ZainCash or SuperQi', 'Send the transfer screenshot on WhatsApp', 'You get an unlock code, enter it here and everything opens'],
       codeLabel: 'Unlock code', codeHint: 'The code opens the bank on this device only and will not work on a second one.',
@@ -670,7 +670,7 @@
     }).join('');
     var price = CONFIG.price == null
       ? '<div class="pricebox"><span class="pl">' + esc(t('priceLabel')) + '</span><b class="tba">' + esc(t('priceTba')) + '</b><span class="pn">' + esc(t('priceTbaNote')) + '</span></div>'
-      : '<div class="pricebox"><span class="pl">' + esc(t('priceLabel')) + '</span><b dir="ltr">' + CONFIG.price + '</b><span class="pn">' + esc(t('priceCur')) + '</span></div>';
+      : '<div class="pricebox"><span class="pl">' + esc(t('priceLabel')) + '</span><b dir="ltr">' + CONFIG.price.toLocaleString('en-US') + '</b><span class="pn">' + esc(t('priceCur')) + '</span><span class="pn">' + esc(t('launchNote')) + '</span></div>';
     var msg = redeemMsg ? '<p class="err">' + esc(redeemMsg) + '</p>' : '';
 
     return '<div class="screen">' + topbar({ back: true, title: t('unlock') }) +
