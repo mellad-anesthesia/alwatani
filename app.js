@@ -11,8 +11,13 @@
       arabic:   { questions: 60, minutes: 60 },
       computer: { questions: 40, minutes: 60 }
     },
-    demoCode: 'DEMO-2026', // demo only: not a real purchase code, no payment is wired
-    key: 'qbn.v1'
+    key: 'qbn.v1',
+    supabaseUrl: 'https://fmfcgvsqaydarsvuxtql.supabase.co',
+    supabaseKey: 'sb_publishable_1-S7bkO46TAiymsrrsMzDw_o2nvfVgI',
+    sample: 10,              // free questions per paper, no code needed
+    price: null,             // ← the owner has not set a price yet; shown as "to be announced"
+    zaincash: '1020426928',
+    whatsapp: '9647705059149'
   };
 
   var NAME = {
@@ -51,6 +56,15 @@
       sourcesTitle: 'المصادر',
       infoEntry: 'كل ما تحتاج تعرفه عن الامتحان',
       infoEntrySub: 'الحجز، الأجور، صلاحية الشهادة، ودرجة النجاح لتخصصك.',
+      sampleBadge: 'عينة مجانية', sampleNote: 'تشاهد {n} أسئلة من {m} في هذه المادة. البنك الكامل والامتحان التجريبي والتقرير بعد رمز الفتح.', unlockCta: 'افتح البنك الكامل',
+      offerTitle: 'افتح البنك الكامل', offerSub: 'رمز واحد يفتح كل شي على هذا الجهاز.',
+      offerItems: ['كل أسئلة المواد الثلاث، ١٤٠ سؤالاً بشرح لكل جواب', 'الامتحان التجريبي بمؤقته', 'تقرير أضعف المواضيع بعد كل امتحان', 'تقدّمك محفوظ على جهازك', 'الرمز يعمل على جهاز واحد فقط'],
+      priceLabel: 'السعر', priceTba: 'يُعلن قريباً', priceTbaNote: 'راسلنا على واتساب لمعرفة السعر الحالي', priceCur: 'دينار عراقي',
+      qrLabel: 'امسح الكيو آر وادفع', zainLabel: 'أو حوّل على رقم زين كاش', copyLabel: 'نسخ', copied: 'تم النسخ', waLabel: 'أرسل صورة التحويل على واتساب',
+      stepLabel: 'الخطوات', steps: ['ادفع بالمبلغ أعلاه عبر زين كاش أو سوبر كي', 'أرسل صورة التحويل على واتساب', 'يوصلك رمز الفتح، اكتبه هنا ويفتح البنك'],
+      codeLabel: 'رمز الفتح', codeHint: 'الرمز يفتح البنك على هذا الجهاز فقط، ولا يعمل على جهاز ثانٍ.',
+      codeBtn: 'فتح', msgInvalid: 'الرمز غير صحيح. تأكد من كتابته كاملاً.', msgOther: 'هذا الرمز مستخدم على جهاز آخر، ولا يعمل على جهاز ثانٍ.', msgNet: 'ما قدرنا نتصل بالخادم. تحقق من الإنترنت وحاول مرة أخرى.',
+      fromSample: 'خلصت العينة المجانية. الباقي بانتظارك.', fromExam: 'الامتحان التجريبي يحتاج رمز الفتح.', unlockedNote2: 'البنك الكامل مفتوح على هذا الجهاز.',
       degreeLabel: 'الدرجة',
       groupLabel: 'التخصص',
       notPublished: '—',
@@ -93,6 +107,15 @@
       sourcesTitle: 'Sources',
       infoEntry: 'What you need to know about the exam',
       infoEntrySub: 'Booking, fees, certificate validity and your pass mark.',
+      sampleBadge: 'Free sample', sampleNote: 'You are seeing {n} of {m} questions in this paper. The full bank, the mock exam and the report come with an unlock code.', unlockCta: 'Unlock the full bank',
+      offerTitle: 'Unlock the full bank', offerSub: 'One code opens everything on this device.',
+      offerItems: ['Every question in all three papers, 140 with explanations', 'The timed mock exam', 'The weak-topic report after each exam', 'Your progress saved on this device', 'The code works on one device only'],
+      priceLabel: 'Price', priceTba: 'Announced soon', priceTbaNote: 'Message us on WhatsApp for the current price', priceCur: 'Iraqi dinars',
+      qrLabel: 'Scan the QR and pay', zainLabel: 'Or transfer to the ZainCash number', copyLabel: 'Copy', copied: 'Copied', waLabel: 'Send the transfer screenshot on WhatsApp',
+      stepLabel: 'How it works', steps: ['Pay the amount above with ZainCash or SuperQi', 'Send the transfer screenshot on WhatsApp', 'You get an unlock code, enter it here and everything opens'],
+      codeLabel: 'Unlock code', codeHint: 'The code opens the bank on this device only and will not work on a second one.',
+      codeBtn: 'Unlock', msgInvalid: 'That code is not valid. Check that you typed all of it.', msgOther: 'This code is already used on another device and will not work on a second one.', msgNet: 'We could not reach the server. Check your connection and try again.',
+      fromSample: 'You finished the free sample. The rest is waiting.', fromExam: 'The mock exam needs an unlock code.', unlockedNote2: 'The full bank is unlocked on this device.',
       degreeLabel: 'Degree',
       groupLabel: 'Specialisation',
       notPublished: '—',
@@ -145,6 +168,25 @@
     }
     return s;
   }
+  function deviceId() {
+    var id = null;
+    try { id = localStorage.getItem('qbn.dev'); } catch (e) {}
+    if (!id) {
+      id = 'dev-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+      try { localStorage.setItem('qbn.dev', id); } catch (e) {}
+    }
+    return id;
+  }
+  function redeemCode(code, cb) {
+    if (!window.fetch) { cb({ ok: false, reason: 'network' }); return; }
+    window.fetch(CONFIG.supabaseUrl + '/rest/v1/rpc/redeem_code', {
+      method: 'POST',
+      headers: { 'apikey': CONFIG.supabaseKey, 'Authorization': 'Bearer ' + CONFIG.supabaseKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_code: code, p_device: deviceId() })
+    }).then(function (r) { return r.json(); }).then(function (j) { cb(j || { ok: false, reason: 'network' }); })
+      .catch(function () { cb({ ok: false, reason: 'network' }); });
+  }
+  function freePool(subject) { return state.unlocked ? qs(subject) : qs(subject).slice(0, CONFIG.sample); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -281,7 +323,7 @@
 
   /* ---------- practice ---------- */
   function startPractice(subject, topic) {
-    var pool = qs(subject).filter(function (q) { return topic === 'all' || q.topic === topic; });
+    var pool = freePool(subject).filter(function (q) { return topic === 'all' || q.topic === topic; });
     practice = { subject: subject, topic: topic, list: shuffle(pool), i: 0, picks: {}, revealed: false };
     route = { name: 'practice' };
     render();
@@ -318,6 +360,13 @@
       if (pick != null) { per[q.topic].t += 1; if (ok) { per[q.topic].c += 1; correct += 1; } }
       if (pick != null && !ok) wrong.push({ q: q, pick: pick });
     });
+    if (!state.unlocked) {
+      practice = null;
+      route = { name: 'subscribe', fromSample: true };
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
     state.last[practice.subject] = { score: correct, total: answers, at: Date.now() };
     persist();
     result = {
@@ -376,6 +425,9 @@
       chips +
       '<div class="qhead"><span class="eyebrow">' + esc(subjectName(subject)) + '</span>' +
       '<span class="qcount">' + ratio(practice.i + 1, practice.list.length) + '</span></div>' +
+      (state.unlocked ? '' :
+        '<div class="samplenote"><b>' + esc(t('sampleBadge')) + '</b><span>' + esc(t('sampleNote', { n: CONFIG.sample, m: qs(subject).length })) + '</span>' +
+        '<button class="linkbtn" data-act="unlock">' + esc(t('unlockCta')) + '</button></div>') +
       '<div class="progressline"><i style="width:' + pct(practice.i + 1, practice.list.length) + '%"></i></div>' +
       '<div class="card qbody mt16">' + passage +
         '<p class="qtext" dir="auto">' + esc(q.question) + '</p>' +
@@ -397,7 +449,8 @@
     else if (route.name === 'examintro') html = viewExamIntro();
     else if (route.name === 'exam' && exam) html = viewExam();
     else if (route.name === 'result' && result) html = viewResult();
-    else if (route.name === 'unlock') html = viewUnlock();
+    else if (route.name === 'unlock') html = viewSubscribe();
+    else if (route.name === 'subscribe') html = viewSubscribe();
     else if (route.name === 'info') html = viewInfo();
     else html = viewHome();
     app.innerHTML = html;
@@ -435,6 +488,7 @@
   function startExam(subject) {
     var cfg = CONFIG.paper[subject] || { questions: 40, minutes: 60 };
     var pool = shuffle(qs(subject)).slice(0, Math.min(cfg.questions, qs(subject).length));
+    if (!pool.length) { route = { name: 'subscribe', fromExam: true }; render(); return; }
     var now = Date.now();
     exam = {
       subject: subject, list: pool, answers: {}, i: 0,
@@ -593,24 +647,52 @@
     '</div>';
   }
 
-  /* ---------- unlock ---------- */
-  var unlockErr = false;
 
-  function viewUnlock() {
-    var body;
+  /* ---------- subscribe / unlock ---------- */
+  var unlockErr = false;
+  var redeemMsg = '';
+  var copyDone = false;
+
+  function viewSubscribe() {
     if (state.unlocked) {
-      body = '<div class="okbox"><b>' + esc(t('unlocked')) + '</b><br>' + esc(t('unlockedNote')) + '</div>';
-    } else {
-      body = '<div class="field"><label for="code">' + esc(t('unlockTitle')) + '</label>' +
-        '<input id="code" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="••••-••••" dir="ltr">' +
-        '<p class="hint">' + esc(t('unlockHint')) + '</p></div>' +
-        (unlockErr ? '<p class="err">' + esc(t('unlockBad')) + '</p>' : '') +
-        '<button class="btn btn-primary mt16" data-act="unlockSubmit">' + esc(t('unlockBtn')) + '</button>' +
-        '<div class="center mt16"><span class="demo" dir="ltr">' + esc(t('demo')) + '</span></div>';
+      return '<div class="screen">' + topbar({ back: true, title: t('unlock') }) +
+        '<h2 class="hero">' + esc(t('offerTitle')) + '</h2>' +
+        '<div class="card sheet"><div class="okbox"><b>' + esc(t('unlocked')) + '</b><br>' + esc(t('unlockedNote2')) + '</div>' +
+        '<button class="btn btn-primary mt16" data-act="home">' + esc(t('home')) + '</button></div>' +
+        '<p class="fineprint">' + t('disclaimer') + '</p></div>';
     }
+    var lead = route.fromSample ? t('fromSample') : (route.fromExam ? t('fromExam') : '');
+    var items = t('offerItems').map(function (x) {
+      return '<li><span class="tick">✓</span><span>' + esc(x) + '</span></li>';
+    }).join('');
+    var steps = t('steps').map(function (x, i) {
+      return '<li><span class="num">' + (i + 1) + '</span><span>' + esc(x) + '</span></li>';
+    }).join('');
+    var price = CONFIG.price == null
+      ? '<div class="pricebox"><span class="pl">' + esc(t('priceLabel')) + '</span><b class="tba">' + esc(t('priceTba')) + '</b><span class="pn">' + esc(t('priceTbaNote')) + '</span></div>'
+      : '<div class="pricebox"><span class="pl">' + esc(t('priceLabel')) + '</span><b dir="ltr">' + CONFIG.price + '</b><span class="pn">' + esc(t('priceCur')) + '</span></div>';
+    var msg = redeemMsg ? '<p class="err">' + esc(redeemMsg) + '</p>' : '';
+
     return '<div class="screen">' + topbar({ back: true, title: t('unlock') }) +
-      '<h2 class="hero">' + esc(t('unlock')) + '</h2>' +
-      '<div class="card sheet">' + body + '</div>' +
+      (lead ? '<div class="note">' + esc(lead) + '</div>' : '') +
+      '<h2 class="hero">' + esc(t('offerTitle')) + '</h2>' +
+      '<p class="sub">' + esc(t('offerSub')) + '</p>' +
+      '<div class="card" style="padding:18px"><ul class="offer">' + items + '</ul></div>' +
+      price +
+      '<div class="card paycard">' +
+        '<div class="qrwrap"><img class="qr" src="qr-superqi.jpg" alt="SuperQi QR"><p class="qrcap">' + esc(t('qrLabel')) + '</p></div>' +
+        '<div class="zain"><span class="pl">' + esc(t('zainLabel')) + '</span>' +
+          '<div class="zainrow"><b dir="ltr" class="zainnum">' + esc(CONFIG.zaincash) + '</b>' +
+          '<button class="btn btn-ghost btn-sm" data-act="copyzain">' + esc(copyDone ? t('copied') : t('copyLabel')) + '</button></div></div>' +
+        '<a class="btn btn-primary mt16" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">' + esc(t('waLabel')) + '</a>' +
+        '<h3 class="sec" style="margin-top:22px">' + esc(t('stepLabel')) + '</h3><ul class="steps">' + steps + '</ul>' +
+      '</div>' +
+      '<div class="card sheet mt16">' +
+        '<div class="field"><label for="code">' + esc(t('codeLabel')) + '</label>' +
+          '<input id="code" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="WAT-XXXX-XXXX" dir="ltr">' +
+          '<p class="hint">' + esc(t('codeHint')) + '</p></div>' + msg +
+        '<button class="btn btn-primary mt16" data-act="unlockSubmit">' + esc(t('codeBtn')) + '</button>' +
+      '</div>' +
       '<p class="fineprint">' + t('disclaimer') + '</p>' +
     '</div>';
   }
@@ -618,17 +700,23 @@
   function doUnlock() {
     var inp = document.getElementById('code');
     var val = ((inp && inp.value) || '').trim().toUpperCase();
-    if (val && val === CONFIG.demoCode) {
-      state.unlocked = true;
-      unlockErr = false;
-      persist();
-      render();
-    } else {
-      unlockErr = true;
-      render();
-    }
+    if (!val) { redeemMsg = t('msgInvalid'); render(); return; }
+    redeemMsg = '';
+    redeemCode(val, function (res) {
+      if (res && res.ok) {
+        state.unlocked = true;
+        unlockErr = false;
+        persist();
+        route = { name: 'subscribe' };
+        render();
+        window.scrollTo(0, 0);
+      } else {
+        var reason = (res && res.reason) || 'invalid';
+        redeemMsg = reason === 'other_device' ? t('msgOther') : (reason === 'network' ? t('msgNet') : t('msgInvalid'));
+        render();
+      }
+    });
   }
-
 
   /* ---------- info page ---------- */
   var passSel = { degree: 'master', group: 'human' };
@@ -755,7 +843,16 @@
     else if (act === 'topic') { startPractice(practice.subject, el.getAttribute('data-topic')); window.scrollTo(0, 0); }
     else if (act === 'answer') practiceAnswer(Number(el.getAttribute('data-idx')));
     else if (act === 'next') practiceNext();
-    else if (act === 'examintro') { route = { name: 'examintro', subject: el.getAttribute('data-subject') }; render(); window.scrollTo(0, 0); }
+    else if (act === 'examintro') {
+      if (!state.unlocked) { route = { name: 'subscribe', fromExam: true }; render(); window.scrollTo(0, 0); return; }
+      route = { name: 'examintro', subject: el.getAttribute('data-subject') }; render(); window.scrollTo(0, 0);
+    }
+    else if (act === 'copyzain') {
+      var txt = CONFIG.zaincash;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { copyDone = true; render(); });
+      }
+    }
     else if (act === 'startexam') startExam(route.subject);
     else if (act === 'examanswer') { if (exam) { exam.answers[exam.i] = Number(el.getAttribute('data-idx')); render(); } }
     else if (act === 'goto') { if (exam) { exam.i = Number(el.getAttribute('data-idx')); render(); window.scrollTo(0, 0); } }
@@ -764,7 +861,7 @@
     else if (act === 'askSubmit') { if (exam) { exam.confirm = true; render(); } }
     else if (act === 'cancelSubmit') { if (exam) { exam.confirm = false; render(); } }
     else if (act === 'doSubmit') submitExam();
-    else if (act === 'unlock') { route = { name: 'unlock' }; unlockErr = false; render(); window.scrollTo(0, 0); }
+    else if (act === 'unlock') { route = { name: 'subscribe' }; unlockErr = false; render(); window.scrollTo(0, 0); }
     else if (act === 'unlockSubmit') doUnlock();
     else if (act === 'info') { route = { name: 'info' }; render(); window.scrollTo(0, 0); }
     else if (act === 'degree') { passSel.degree = el.getAttribute('data-k'); render(); }
