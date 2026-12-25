@@ -37,7 +37,7 @@
       eyebrow: 'للمتقدمين للدراسات العليا في العراق',
       hero: 'المواد الثلاث',
       heroSub: 'الإنكليزي والعربي والحاسوب، بنفس نمط الامتحان الوطني. أسئلة أصلية مع شرح لكل جواب، وتقدّمك محفوظ على جهازك.',
-      strip: ['٣ مواد', '١٤٠ سؤالاً', 'شرح لكل جواب'],
+      strip: ['٣ مواد', '{n} سؤالاً', 'شرح لكل جواب'],
       newBadge: 'جديد',
       practice: 'تدريب', exam: 'امتحان تجريبي', nQuestions: '{n} سؤالاً',
       progress: 'التقدّم', lastScore: 'آخر نتيجة', notStarted: 'لم تبدأ',
@@ -58,13 +58,20 @@
       infoEntrySub: 'الحجز، الأجور، صلاحية الشهادة، ودرجة النجاح لتخصصك.',
       sampleBadge: 'عينة مجانية', sampleNote: 'تشاهد {n} أسئلة من {m} في هذه المادة. البنك الكامل والامتحان التجريبي والتقرير بعد رمز الفتح.', unlockCta: 'افتح البنك الكامل',
       subEyebrow: 'الاشتراك', subTitle: 'افتح البنك الكامل', subLead: 'اشتراك واحد يفتح المواد الثلاث على جهازك.',
-      subBenefits: ['كل أسئلة المواد الثلاث، ١٤٠ سؤالاً بشرح لكل جواب', 'امتحان تجريبي بمؤقته، بلا حد لعدد المرات', 'تقرير أضعف المواضيع بعد كل امتحان', 'يبقى مفتوحاً على جهازك'],
-      subFreeLabel: 'مجاناً', subFreeText: 'عينة ١٠ أسئلة من كل مادة، وصفحة «كل ما تحتاج تعرفه».',
-      subPaidLabel: 'بالاشتراك', subPaidText: 'كل الأسئلة (١٤٠)، والامتحان التجريبي، والتقرير بعد كل امتحان.',
+      subBenefits: ['كل أسئلة المواد الثلاث، {n} سؤالاً بشرح لكل جواب', 'امتحان تجريبي بمؤقته، بلا حد لعدد المرات', 'تقرير أضعف المواضيع بعد كل امتحان', 'يبقى مفتوحاً على جهازك'],
+      subFreeLabel: 'مجاناً', subFreeText: 'عينة {s} أسئلة من كل مادة، وصفحة «كل ما تحتاج تعرفه».',
+      subPaidLabel: 'بالاشتراك', subPaidText: 'كل الأسئلة ({n})، والامتحان التجريبي، والتقرير بعد كل امتحان.',
       subStepsTitle: 'كيف تشترك', subSteps: ['ادفع ٥٠٠٠ دينار عبر سوبر كي أو زين كاش', 'أرسل صورة التحويل على واتساب', 'يوصلك رمز الفتح، اكتبه في صفحة الاشتراك ويفتح البنك'],
       subCta: 'افتح البنك الكامل · ٥٠٠٠ دينار', subUnlocked: 'البنك الكامل مفتوح على هذا الجهاز',
+      insideEntry: 'شنو داخل المنصة', insideEntrySub: '{n} سؤالاً الآن · عينة {s} مجاناً من كل مادة',
+      insideTitle: 'شنو داخل المنصة', insideSub: 'الأرقام من البنك نفسه، مو مكتوبة بيد. كل ما نضيف أسئلة تتغير وحدها.',
+      insideFree: 'مجاناً', insidePaid: 'بالاشتراك', insideTotal: 'المجموع',
+      insideGrow: 'البنك في نمو.', insideTarget: 'الهدف ٣٠٠ سؤال لكل مادة، ونضيف على دفعات. المتوفر الآن هو الرقم المذكور أعلاه، وما نعلن رقم ما عندنا.',
+      insideFeatTitle: 'شنو يحصل المشترك',
+      insideFeatures: ['كل أسئلة المواد الثلاث بشرح لكل جواب', 'امتحان تجريبي بمؤقته، بلا حد لعدد المرات', 'تقرير أضعف المواضيع بعد كل امتحان', 'تقدّمك محفوظ على جهازك', 'يفتح على جهاز واحد', 'يشتغل بلا إنترنت بعد أول زيارة'],
+      insideCta: 'شوف الاشتراك', insideLink: 'شنو داخل المنصة؟',
       offerTitle: 'افتح البنك الكامل', offerSub: 'رمز واحد يفتح كل شي على هذا الجهاز.',
-      offerItems: ['كل أسئلة المواد الثلاث، ١٤٠ سؤالاً بشرح لكل جواب', 'الامتحان التجريبي بمؤقته', 'تقرير أضعف المواضيع بعد كل امتحان', 'تقدّمك محفوظ على جهازك', 'الرمز يعمل على جهاز واحد فقط'],
+      offerItems: ['كل أسئلة المواد الثلاث، {n} سؤالاً بشرح لكل جواب', 'الامتحان التجريبي بمؤقته', 'تقرير أضعف المواضيع بعد كل امتحان', 'تقدّمك محفوظ على جهازك', 'الرمز يعمل على جهاز واحد فقط'],
       priceLabel: 'سعر الإطلاق', priceTba: 'يُعلن قريباً', priceTbaNote: 'راسلنا على واتساب', priceCur: 'دينار عراقي', launchNote: 'سعر الإطلاق لأول ٥٠ طالباً · اشتراك واحد يفتح المواد الثلاث',
       qrLabel: 'امسح الكيو آر وادفع', zainLabel: 'أو حوّل على رقم زين كاش', copyLabel: 'نسخ', copied: 'تم النسخ', waLabel: 'أرسل صورة التحويل على واتساب',
       stepLabel: 'الخطوات', steps: ['ادفع بالمبلغ أعلاه عبر زين كاش أو سوبر كي', 'أرسل صورة التحويل على واتساب', 'يوصلك رمز الفتح، اكتبه هنا ويفتح البنك'],
@@ -94,7 +101,7 @@
       eyebrow: 'For postgraduate applicants in Iraq',
       hero: 'The three papers',
       heroSub: 'English, Arabic and Computer in the exam\u2019s own style. Original questions with an explanation for every answer; your progress stays on this device.',
-      strip: ['3 papers', '140 questions', 'Explained answers'],
+      strip: ['3 papers', '{n} questions', 'Explained answers'],
       newBadge: 'New',
       practice: 'Practice', exam: 'Mock exam', nQuestions: '{n} questions',
       progress: 'Progress', lastScore: 'Last score', notStarted: 'Not started',
@@ -115,13 +122,20 @@
       infoEntrySub: 'Booking, fees, certificate validity and your pass mark.',
       sampleBadge: 'Free sample', sampleNote: 'You are seeing {n} of {m} questions in this paper. The full bank, the mock exam and the report come with an unlock code.', unlockCta: 'Unlock the full bank',
       subEyebrow: 'Subscription', subTitle: 'Unlock the full bank', subLead: 'One subscription opens all three papers on your device.',
-      subBenefits: ['Every question in all three papers, 140 with an explanation each', 'The timed mock exam, as many times as you like', 'The weak-topic report after each exam', 'It stays open on your device'],
-      subFreeLabel: 'Free', subFreeText: 'A 10-question sample from each paper, plus the "What you need to know" page.',
-      subPaidLabel: 'Subscribed', subPaidText: 'Every question (140), the mock exam and the report after each exam.',
+      subBenefits: ['Every question in all three papers, {n} with an explanation each', 'The timed mock exam, as many times as you like', 'The weak-topic report after each exam', 'It stays open on your device'],
+      subFreeLabel: 'Free', subFreeText: 'A {s}-question sample from each paper, plus the "What you need to know" page.',
+      subPaidLabel: 'Subscribed', subPaidText: 'Every question ({n}), the mock exam and the report after each exam.',
       subStepsTitle: 'How to subscribe', subSteps: ['Pay 5,000 IQD with SuperQi or ZainCash', 'Send the transfer screenshot on WhatsApp', 'You get an unlock code; enter it on the subscription page and the bank opens'],
       subCta: 'Unlock the full bank · 5,000 IQD', subUnlocked: 'The full bank is unlocked on this device',
+      insideEntry: 'What is inside', insideEntrySub: '{n} questions now, {s} free from each paper',
+      insideTitle: 'What is inside the platform', insideSub: 'These numbers are counted from the bank itself, not typed by hand, so they change on their own as questions are added.',
+      insideFree: 'Free', insidePaid: 'Subscribed', insideTotal: 'Total',
+      insideGrow: 'The bank is growing.', insideTarget: 'The target is 300 questions per paper, added in batches. What is available today is the number above; we do not advertise a number we do not have.',
+      insideFeatTitle: 'What a subscriber gets',
+      insideFeatures: ['Every question in all three papers, each with an explanation', 'The timed mock exam, as many times as you like', 'The weak-topic report after each exam', 'Your progress saved on your device', 'Opens on one device', 'Works offline after the first visit'],
+      insideCta: 'See the subscription', insideLink: 'What is inside?',
       offerTitle: 'Unlock the full bank', offerSub: 'One code opens everything on this device.',
-      offerItems: ['Every question in all three papers, 140 with explanations', 'The timed mock exam', 'The weak-topic report after each exam', 'Your progress saved on this device', 'The code works on one device only'],
+      offerItems: ['Every question in all three papers, {n} with explanations', 'The timed mock exam', 'The weak-topic report after each exam', 'Your progress saved on this device', 'The code works on one device only'],
       priceLabel: 'Launch price', priceTba: 'Announced soon', priceTbaNote: 'Message us on WhatsApp', priceCur: 'Iraqi dinars', launchNote: 'Launch price for the first 50 students · one subscription covers all three papers',
       qrLabel: 'Scan the QR and pay', zainLabel: 'Or transfer to the ZainCash number', copyLabel: 'Copy', copied: 'Copied', waLabel: 'Send the transfer screenshot on WhatsApp',
       stepLabel: 'How it works', steps: ['Pay the amount above with ZainCash or SuperQi', 'Send the transfer screenshot on WhatsApp', 'You get an unlock code, enter it here and everything opens'],
@@ -175,10 +189,13 @@
   /* ---------- helpers ---------- */
   function t(key, vars) {
     var s = (T[state.lang] && T[state.lang][key] != null) ? T[state.lang][key] : (T.ar[key] != null ? T.ar[key] : key);
-    if (vars) {
-      Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
+    var v = vars || { n: num(totalQ()), s: num(CONFIG.sample) };
+    function fill(x) {
+      x = String(x);
+      Object.keys(v).forEach(function (k) { x = x.split('{' + k + '}').join(v[k]); });
+      return x;
     }
-    return s;
+    return Array.isArray(s) ? s.map(fill) : fill(s);
   }
   function deviceId() {
     var id = null;
@@ -207,6 +224,12 @@
   function topicLabel(topic) { return (TOPIC[state.lang] && TOPIC[state.lang][topic]) || topic; }
   function subjectName(s) { return NAME[s][state.lang] || NAME[s].ar; }
   function qs(subject) { return (QB[subject] && QB[subject].questions) || []; }
+  function totalQ() {
+    var n = 0;
+    ORDER.forEach(function (s) { n += qs(s).length; });
+    return n;
+  }
+  function num(n) { return Number(n || 0).toLocaleString('en-US'); }
   function passageOf(subject, id) {
     var ps = (QB[subject] && QB[subject].passages) || [];
     for (var i = 0; i < ps.length; i++) { if (ps[i].id === id) return ps[i]; }
@@ -260,6 +283,9 @@
   }
   function infoIcon() {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.8h.01"/></svg>';
+  }
+  function insideIcon() {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16"/><path d="M4 12h16"/><path d="M4 17.5h10"/></svg>';
   }
   function lockIcon() {
     return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>';
@@ -327,6 +353,7 @@
             return '<li><span class="num">' + (i + 1) + '</span><span>' + esc(x) + '</span></li>';
           }).join('') + '</ul></div>' +
           '<button class="btn btn-primary" data-act="unlock">' + esc(t('subCta')) + '</button>' +
+          '<button class="linkbtn" data-act="inside" style="justify-self:center">' + esc(t('insideLink')) + '</button>' +
         '</div>';
 
     var mock = '<div class="card mockcta">' +
@@ -343,6 +370,11 @@
       '<h2 class="hero">' + esc(t('hero')) + '</h2>' +
       '<p class="sub">' + esc(t('heroSub')) + '</p>' + strip +
       '<div class="stack mt16">' + cards + '</div>' + sub + mock +
+      '<button class="subj card mt16" data-act="inside">' +
+        '<span class="tile">' + insideIcon() + '</span>' +
+        '<span class="subj-main"><span class="subj-name">' + esc(t('insideEntry')) + '</span>' +
+        '<span class="subj-meta">' + esc(t('insideEntrySub')) + '</span></span>' +
+        '<span class="chev">' + chevron() + '</span></button>' +
       '<button class="subj card mt16" data-act="info">' +
         '<span class="tile">' + infoIcon() + '</span>' +
         '<span class="subj-main"><span class="subj-name">' + esc(t('infoEntry')) + '</span>' +
@@ -354,6 +386,39 @@
         '<p class="fineprint">' + t('disclaimer') + '</p>' +
       '</div>' +
     '</div>';
+  }
+
+  /* ---------- what is inside ---------- */
+  function viewInside() {
+    var rows = ORDER.map(function (s) {
+      var total = qs(s).length;
+      var free = Math.min(CONFIG.sample, total);
+      var paid = Math.max(0, total - free);
+      var topics = {};
+      qs(s).forEach(function (q) { topics[q.topic] = (topics[q.topic] || 0) + 1; });
+      var tl = Object.keys(topics).map(function (k) { return topicLabel(k) + ' ' + num(topics[k]); }).join(' · ');
+      return '<div class="card insidecard">' +
+        '<div class="ih"><span class="iname">' + esc(subjectName(s)) + '</span>' +
+          '<span class="itot" dir="ltr">' + num(total) + '</span></div>' +
+        '<div class="isplit">' +
+          '<span class="ifree">' + esc(t('insideFree')) + ' <b dir="ltr">' + num(free) + '</b></span>' +
+          '<span class="ipaid">' + esc(t('insidePaid')) + ' <b dir="ltr">' + num(paid) + '</b></span>' +
+        '</div>' +
+        '<p class="itopics">' + esc(tl) + '</p>' +
+      '</div>';
+    }).join('');
+    var feats = t('insideFeatures').map(function (x) {
+      return '<li><span class="tick">✓</span><span>' + esc(x) + '</span></li>';
+    }).join('');
+    return '<div class="screen">' + topbar({ back: true, title: t('insideEntry') }) +
+      '<h2 class="hero">' + esc(t('insideTitle')) + '</h2>' +
+      '<p class="sub">' + esc(t('insideSub')) + '</p>' +
+      '<div class="stack mt16">' + rows + '</div>' +
+      '<div class="grow"><b>' + esc(t('insideGrow')) + '</b><span>' + esc(t('insideTarget')) + '</span></div>' +
+      '<div class="card mt16" style="padding:18px"><h3 class="sec">' + esc(t('insideFeatTitle')) + '</h3>' +
+        '<ul class="offer mt8">' + feats + '</ul></div>' +
+      '<button class="btn btn-primary mt16" data-act="unlock">' + esc(t('insideCta')) + '</button>' +
+      '<p class="fineprint">' + t('disclaimer') + '</p></div>';
   }
 
   /* ---------- practice ---------- */
@@ -487,6 +552,7 @@
     else if (route.name === 'unlock') html = viewSubscribe();
     else if (route.name === 'subscribe') html = viewSubscribe();
     else if (route.name === 'info') html = viewInfo();
+    else if (route.name === 'inside') html = viewInside();
     else html = viewHome();
     app.innerHTML = html;
     if (route.name === 'exam' && exam) syncTimer();
@@ -899,6 +965,7 @@
     else if (act === 'unlock') { route = { name: 'subscribe' }; unlockErr = false; render(); window.scrollTo(0, 0); }
     else if (act === 'unlockSubmit') doUnlock();
     else if (act === 'info') { route = { name: 'info' }; render(); window.scrollTo(0, 0); }
+    else if (act === 'inside') { route = { name: 'inside' }; render(); window.scrollTo(0, 0); }
     else if (act === 'degree') { passSel.degree = el.getAttribute('data-k'); render(); }
     else if (act === 'group') { passSel.group = el.getAttribute('data-k'); render(); }
     else if (act === 'again') {
