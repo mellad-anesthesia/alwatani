@@ -24,6 +24,14 @@
   16.6667%{opacity:0;transform:translateX(-16%)}
   100%{opacity:0;transform:translateX(-16%)}
 }
+.lgrid{display:grid;gap:8px;margin-top:8px}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start;background:var(--paper,#fff);border:1px solid var(--line,#E4DACA);border-radius:var(--r-md,14px);padding:12px 14px;font:inherit;color:var(--ink,#241F19);cursor:pointer}
+.lrow:hover{border-color:var(--accent-soft,#E3C4B4)}
+.ltitle{font-size:14px;line-height:1.6}
+.lmeta{font-size:11.5px;color:var(--muted,#8A8073);white-space:nowrap}
+.ltext{font-size:14px;line-height:1.95;color:var(--ink-2,#4A4238);margin:10px 0 0}
+.lex{font-size:14px;line-height:1.95;color:var(--ink,#241F19);background:var(--paper-2,#F3EDE1);border-radius:var(--r-md,14px);padding:12px 14px;margin:10px 0 0}
+.hero2{font-size:17px;margin:0}
 @media (prefers-reduced-motion: reduce){
   .ticker-item{animation:none!important;opacity:0;transform:none}
   .ticker-item:first-child{opacity:1}
@@ -35,6 +43,7 @@
 <div id="app" class="app" aria-live="polite"></div>
 <noscript><p style="padding:24px;font-family:sans-serif">This site needs JavaScript. / هذا الموقع يحتاج تشغيل الجافاسكربت.</p></noscript>
 <script src="bank-v25.js?v=25"></script>
-<script src="app-v5.js?v=29"></script>
+<script src="lessons.js?v=1"></script>
+<script src="app-v6.js?v=30"></script>
 </body>
 </html>
