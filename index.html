@@ -13,11 +13,28 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="الامتحان الوطني">
 <link rel="stylesheet" href="styles.css?v=24">
+<style>
+/* announcement strip: fixed height so nothing shifts, one line of Arabic, gentle right-to-left motion */
+.ticker{position:relative;height:44px;overflow:hidden;background:var(--paper-2,#F3EDE1);border-bottom:1px solid var(--line,#E4DACA);margin:0 0 2px}
+.ticker-item{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 18px;font-size:12px;line-height:1.5;color:var(--ink-2,#4A4238);opacity:0;transform:translateX(16%);animation-name:tickCycle;animation-timing-function:linear;animation-iteration-count:infinite;will-change:opacity,transform}
+@keyframes tickCycle{
+  0%{opacity:0;transform:translateX(16%)}
+  1.8%{opacity:1;transform:translateX(0)}
+  14.8%{opacity:1;transform:translateX(0)}
+  16.6667%{opacity:0;transform:translateX(-16%)}
+  100%{opacity:0;transform:translateX(-16%)}
+}
+@media (prefers-reduced-motion: reduce){
+  .ticker-item{animation:none!important;opacity:0;transform:none}
+  .ticker-item:first-child{opacity:1}
+}
+@media (max-width:420px){.ticker{height:52px}.ticker-item{font-size:11.5px;padding:6px 14px}}
+</style>
 </head>
 <body>
 <div id="app" class="app" aria-live="polite"></div>
 <noscript><p style="padding:24px;font-family:sans-serif">This site needs JavaScript. / هذا الموقع يحتاج تشغيل الجافاسكربت.</p></noscript>
 <script src="bank-v25.js?v=25"></script>
-<script src="app-v2.js?v=26"></script>
+<script src="app-v3.js?v=27"></script>
 </body>
 </html>
