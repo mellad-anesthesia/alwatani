@@ -1,6 +1,6 @@
-var CACHE = 'qbn-v26';
+var CACHE = 'qbn-v27';
 var ASSETS = [
-  './', 'index.html', 'styles.css', 'app-v5.js', 'bank-v25.js', 'manifest.webmanifest',
+  './', 'index.html', 'styles.css', 'app-v6.js', 'lessons.js', 'bank-v25.js', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'plex-arabic-400.woff2', 'plex-arabic-700.woff2', 'plex-latin-400.woff2', 'plex-latin-700.woff2'
 ];
